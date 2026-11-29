@@ -140,3 +140,8 @@ application behavior is retained; application and web source are unchanged.
 
 Update on the PHP 8.0.30 platform: psr/cache: 1.0.1 → 3.0.0.
 All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: psr/log 3.0.2
+
+Update on the PHP 8.0.30 platform: psr/log: 1.1.4 → 3.0.2.
+All 67 app tests and the strict Apache log check pass after this isolated update.
