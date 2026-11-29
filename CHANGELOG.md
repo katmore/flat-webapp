@@ -135,3 +135,8 @@ handles an optional external CA build secret with current Compose/Bake.
 
 All 67 tests pass on PHP 8.0.30, and the strict Apache log check passes. Existing
 application behavior is retained; application and web source are unchanged.
+
+## Dependencies: psr/cache 3.0.0
+
+Update on the PHP 8.0.30 platform: psr/cache: 1.0.1 → 3.0.0.
+All 67 app tests and the strict Apache log check pass after this isolated update.
