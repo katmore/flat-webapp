@@ -160,3 +160,14 @@ All 67 app tests and the strict Apache log check pass after this isolated update
 
 Update on the PHP 8.0.30 platform: phpstan/phpdoc-parser: 2.4.2 → 2.5.1.
 All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Tooling: deep-copy 1.14.0 on PHP 8.0
+
+The test lock updates myclabs/deep-copy from 1.13.4 to the current PHP-8.0-compatible
+1.14.0. PHPUnit remains 9.6.39; newer PHPUnit lines require PHP 8.1. Composer's
+archive-fetch stage now installs in one filesystem layer as well, reducing Docker
+snapshot storage without a dependency on local prebuilt images.
+
+The rebuilt PHP 8.0.30 runner passes all 67 app tests and the strict Apache log
+check with the updated tools. Both image builds retain PHP's development E_ALL
+configuration and version checks.
