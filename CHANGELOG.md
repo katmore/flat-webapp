@@ -118,3 +118,95 @@ file" for an unreadable file and keeps "Usage" for a wrong argument count. A new
 
 The tracked `composer.lock` takes the two patch updates PHP 7.3.33 allows (Guzzle 7.16.5 to 7.17.0, psr7 2.13.5
 to 2.13.6); the pinned flat release is unchanged. The 67 tests and the log check pass.
+
+## PHP 8.0 runtime and flat v1.80.0
+
+Bring the reviewed php-7.4 branch into php-8.0 before the runtime update. Apache,
+the test runner and Composer platforms now use PHP 8.0.30; the application locks
+the published flat v1.80.0 and follows 1.80.*. The initial dependency update
+changes only the framework package. The root manifest includes the four
+owner-approved advisory exceptions with apply=block; audits retain visibility.
+
+Apache's PHP logging module name changes from php7 to php, preserving all PHP
+messages. Builds verify the pinned PHP versions and development configuration.
+Configuration and test-tool copies share fewer image layers. The test wrapper
+reports Apache startup logs on failure, supports explicit offline operation and
+handles an optional external CA build secret with current Compose/Bake.
+
+All 67 tests pass on PHP 8.0.30, and the strict Apache log check passes. Existing
+application behavior is retained; application and web source are unchanged.
+
+## Dependencies: psr/cache 3.0.0
+
+Update on the PHP 8.0.30 platform: psr/cache: 1.0.1 → 3.0.0.
+All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: psr/log 3.0.2
+
+Update on the PHP 8.0.30 platform: psr/log: 1.1.4 → 3.0.2.
+All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: symfony/deprecation-contracts v3.0.2
+
+Update on the PHP 8.0.30 platform: symfony/deprecation-contracts: v2.5.4 → v3.0.2.
+All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: mtdowling/jmespath.php 2.11.0
+
+Update on the PHP 8.0.30 platform: mtdowling/jmespath.php: 2.10.0 → 2.11.0.
+All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: phpstan/phpdoc-parser 2.5.1
+
+Update on the PHP 8.0.30 platform: phpstan/phpdoc-parser: 2.4.2 → 2.5.1.
+All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Tooling: deep-copy 1.14.0 on PHP 8.0
+
+The test lock updates myclabs/deep-copy from 1.13.4 to the current PHP-8.0-compatible
+1.14.0. PHPUnit remains 9.6.39; newer PHPUnit lines require PHP 8.1. Composer's
+archive-fetch stage now installs in one filesystem layer as well, reducing Docker
+snapshot storage without a dependency on local prebuilt images.
+
+The rebuilt PHP 8.0.30 runner passes all 67 app tests and the strict Apache log
+check with the updated tools. Both image builds retain PHP's development E_ALL
+configuration and version checks.
+
+## Tooling: PHP-Parser 5.10.0
+
+A fresh test-tool resolution found nikic/php-parser 5.10.0 beyond the old 5.9.0
+lock. Update that package alone on the PHP 8.0.30 platform and rebuild the test
+runner. All 67 app tests and the strict Apache log check pass.
+
+## Verify the PHP 8.0 application integration
+
+The ordinary online build/test command and the offline command both pass all
+67 app tests with the strict Apache log gate. All 55 application/test PHP files
+parse on PHP 8.0.30 with E_ALL. The normal development-server entry point also
+serves the home view, API query and CSS successfully; its test-only alias stays
+unpublished. The server preserves E_ALL, error logging and generic error pages.
+
+Fresh resolutions without locks or vendor trees reproduce both committed locks
+exactly, including package source references. The application audit reports only
+the four approved AWS/MongoDB advisories; the tools audit is clean. Authorize.Net
+2 and Guzzle 8 are outside flat's legacy SDK constraints. Patched YAML 5.4.57 is
+retained because the higher PHP-8.0-compatible 6.0 line has advisories; patched
+higher streams require newer PHP. PHP 8.0's official Apache image supplies the
+archived native runtime components. Use the current SPDX identifier
+GPL-3.0-or-later for the existing GPL license option.
+
+## Tooling: Apache 2.4.62 for the pinned PHP 8.0 base
+
+Upgrade the official image's Apache 2.4.56 to Debian 2.4.62-1~deb11u1, pinning
+apache2, apache2-bin, apache2-data and apache2-utils together. The old security
+index advertises 2.4.67-1~deb11u3, but all four artifacts return HTTP 404 from
+both official security mirrors. The main archive serves 2.4.62; newer packages
+listed in the security pool target Debian 12/13 rather than this Debian 11 base.
+Recheck that availability boundary in the next runtime/native-base update.
+
+APT uses HTTPS and signature verification and treats any index fetch failure
+as an error. An optional CA build secret reaches both web and test builds; it
+is not copied into the image. The server wrapper handles the same current
+Compose/Bake secret entitlement as the test wrapper. Apache configuration and
+PHP development settings are verified by the build. All 67 tests and the strict
+Apache log check pass after the update.

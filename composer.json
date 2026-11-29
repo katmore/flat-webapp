@@ -6,15 +6,15 @@
         {
             "name": "Garrison Koch",
             "email": "garrisonkoch@gmail.com"
-        },    
+        },
         {
             "name": "Doug Bird",
             "email": "retran@gmail.com"
         }
-    ],    
+    ],
     "require": {
-        "php" : ">=7.4.0",
-        "katmore/flat": "1.74.*"
+        "php": ">=8.0.0",
+        "katmore/flat": "1.80.*"
     },
     "repositories": [
         {
@@ -24,17 +24,37 @@
     ],
     "config": {
         "platform": {
-            "php": "7.4.33"
+            "php": "8.0.30"
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-4t1p-xpk2-nsss": {
+                    "apply": "block",
+                    "reason": "Owner accepted for PHP 8.0 only (Q64); fixed AWS/MongoDB releases require PHP 8.1. Keep visible in audits."
+                },
+                "PKSA-dxyf-6n16-t87m": {
+                    "apply": "block",
+                    "reason": "Owner accepted for PHP 8.0 only (Q64); fixed AWS/MongoDB releases require PHP 8.1. Keep visible in audits."
+                },
+                "PKSA-y93m-jgy6-r9ns": {
+                    "apply": "block",
+                    "reason": "Owner accepted for PHP 8.0 only (Q64); fixed AWS/MongoDB releases require PHP 8.1. Keep visible in audits."
+                },
+                "PKSA-61k5-cqr9-b8b4": {
+                    "apply": "block",
+                    "reason": "Owner accepted for PHP 8.0 only (Q64); fixed AWS/MongoDB releases require PHP 8.1. Keep visible in audits."
+                }
+            }
         }
     },
     "autoload": {
-        "psr-4": { 
+        "psr-4": {
             "AppRoute\\": "app/AppRoute",
             "AppWeb\\": "app/AppWeb"
-         }
+        }
     },
     "license": [
-       "MIT",
-       "GPL-3.0+"
+        "MIT",
+        "GPL-3.0-or-later"
     ]
 }
