@@ -118,3 +118,20 @@ file" for an unreadable file and keeps "Usage" for a wrong argument count. A new
 
 The tracked `composer.lock` takes the two patch updates PHP 7.3.33 allows (Guzzle 7.16.5 to 7.17.0, psr7 2.13.5
 to 2.13.6); the pinned flat release is unchanged. The 67 tests and the log check pass.
+
+## PHP 8.0 runtime and flat v1.80.0
+
+Bring the reviewed php-7.4 branch into php-8.0 before the runtime update. Apache,
+the test runner and Composer platforms now use PHP 8.0.30; the application locks
+the published flat v1.80.0 and follows 1.80.*. The initial dependency update
+changes only the framework package. The root manifest includes the four
+owner-approved advisory exceptions with apply=block; audits retain visibility.
+
+Apache's PHP logging module name changes from php7 to php, preserving all PHP
+messages. Builds verify the pinned PHP versions and development configuration.
+Configuration and test-tool copies share fewer image layers. The test wrapper
+reports Apache startup logs on failure, supports explicit offline operation and
+handles an optional external CA build secret with current Compose/Bake.
+
+All 67 tests pass on PHP 8.0.30, and the strict Apache log check passes. Existing
+application behavior is retained; application and web source are unchanged.

@@ -25,8 +25,8 @@ The script stays in the foreground and streams the server log live: every reques
 error (errors are never shown on the page, only here). **Press Ctrl-C to stop the server**; it
 shuts down and removes its container. Use `--detach` to run in the background instead.
 
-It installs the PHP dependencies from `composer.lock` (flat `v1.74.0`), builds an Apache +
-PHP 7.4 image, and starts it. Then open:
+It installs the PHP dependencies from `composer.lock` (flat `v1.80.0`), builds an Apache +
+PHP 8.0.30 image, and starts it. Then open:
 
  * http://localhost:8080/view.php/home (HTML view)
  * http://localhost:8080/api.php/example (JSON API example)
@@ -54,6 +54,7 @@ in `app/config/flat/App/` are written for an installation at `http://example.com
 ```bash
 docker/bin/test                      # all tests
 docker/bin/test --filter ApiTest     # arguments go to PHPUnit
+docker/bin/test --offline            # reuse images and installed locked dependencies
 ```
 
 The tests in `tests/` send real HTTP requests to the application running behind Apache in Docker
@@ -78,6 +79,22 @@ composer create-project katmore/flat-webapp my_project_dir
 (copies this repo and configures php dependencies)
 
 The page is plain HTML and CSS with no JavaScript, so there is nothing else to install.
+
+### Dependency policy
+
+Requires PHP 8.0 or later. The lock selects flat v1.80.0 from the 1.80.* release
+line. Both development runtimes use pinned PHP 8.0.30 and Composer resolves for
+that version.
+
+The root manifest carries the four owner-approved AWS/MongoDB advisory exceptions
+for PHP 8.0. They affect installation blocking only; `composer audit --locked`
+still reports the advisories. Patched upstream versions require PHP 8.1.
+The Docker web image omits the optional MongoDB extension because this sample
+app does not use MongoDB; Composer installation ignores only that extension.
+
+Run tests online once to build their images and install dependencies. Offline
+mode verifies the cached images, reconciles the installed lock with Composer's
+network disabled, and runs the same HTTP tests and strict server-log check.
 
 ### Copyright
 Flat webapp - https://github.com/katmore/flat-webapp

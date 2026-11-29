@@ -1,12 +1,16 @@
-# Local development web server for flat-webapp. NOT for production.
-# Apache with PHP 7.4 (the version flat's php-7.4 phase targets). The application
-# and its dependencies are mounted from the working tree at run time; nothing is
-# copied into the image.
-FROM php:7.4-apache@sha256:c9d7e608f73832673479770d66aacc8100011ec751d1905ff63fae3fe2e0ca6d
-COPY apache.conf /etc/apache2/sites-available/000-default.conf
-# PHP configuration for local development: PHP's development template, then
-# zz-errors.ini (display off, logging on). This image is NOT meant for production.
-RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
-COPY zz-errors.ini /usr/local/etc/php/conf.d/zz-errors.ini
-RUN a2enmod rewrite headers
+# syntax=docker/dockerfile:1
+# Local development only. Application and dependencies are mounted at runtime.
+FROM php:8.0.30-apache@sha256:c87b4c94d53b35520467b6d026f38656ab9a6d446fa3a0fbba1bc633125f9ad2
+# Configure in one layer so Docker storage drivers need fewer filesystem copies.
+RUN --mount=type=bind,source=apache.conf,target=/tmp/apache.conf \
+    --mount=type=bind,source=zz-errors.ini,target=/tmp/zz-errors.ini <<'CONFIGURE'
+set -eu
+cp /tmp/apache.conf /etc/apache2/sites-available/000-default.conf
+cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
+cp /tmp/zz-errors.ini /usr/local/etc/php/conf.d/zz-errors.ini
+a2enmod rewrite headers
+apache2ctl -t
+mkdir -p /var/www/webapp
+php -r 'if (PHP_VERSION !== "8.0.30" || error_reporting() !== E_ALL || ini_get("display_errors") || !ini_get("log_errors")) { throw new RuntimeException("Unexpected development PHP configuration"); } echo "Verified PHP ".PHP_VERSION." development server configuration\n";'
+CONFIGURE
 WORKDIR /var/www/webapp

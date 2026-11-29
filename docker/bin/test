@@ -9,11 +9,25 @@ cd "$repo_dir"
 
 case "${1:-}" in
     -h|--help)
-        echo 'Usage: docker/bin/test [PHPUnit arguments]'
+        echo 'Usage: docker/bin/test [--offline] [PHPUnit arguments]'
+        echo '  --offline uses cached images and installed locked dependencies, without builds or downloads.'
         echo '  Set WEBAPP_CA_FILE to a CA bundle file if downloads need an extra CA.'
         echo '  Set WEBAPP_GITHUB_ARCHIVES=1 to cache locked test-tool archives from codeload.github.com.'
         exit 0 ;;
 esac
+
+offline=false
+passthrough=true
+for arg do
+    shift
+    if "$passthrough"; then
+        case "$arg" in
+            --offline) offline=true; continue ;;
+            --) passthrough=false ;;
+        esac
+    fi
+    set -- "$@" "$arg"
+done
 
 # Dependencies are installed as the current user so the files stay yours.
 # Set WEBAPP_UID and WEBAPP_GID to override (for example when running as root).
@@ -25,11 +39,25 @@ if [ -n "${WEBAPP_CA_FILE:-}" ]; then
     test_files="$test_files -f docker/compose.test.ca.yml"
 fi
 compose() { docker compose $test_files "$@"; }
+if "$offline"; then
+    image_refs=$(compose config --images web tests)
+    composer_image=$(docker compose $dev --profile tools config --images composer)
+    for image_ref in $image_refs $composer_image; do
+        if ! docker image inspect "$image_ref" >/dev/null 2>&1; then
+            printf 'Offline image missing: %s\nRun docker/bin/test online first.\n' "$image_ref" >&2
+            exit 1
+        fi
+    done
+fi
 
 # Reconcile existing installs with the tracked lock too; an old vendor tree must
 # not silently select a different framework or dependency version.
 echo '== installing locked PHP dependencies (Composer)'
-docker compose $dev --profile tools run --rm composer install --no-interaction --no-progress \
+composer_pull=missing
+network_disabled=0
+if "$offline"; then composer_pull=never; network_disabled=1; fi
+docker compose $dev --profile tools run --rm --pull "$composer_pull" \
+    -e COMPOSER_DISABLE_NETWORK="$network_disabled" composer install --no-interaction --no-progress \
     --prefer-install="${COMPOSER_PREFER_INSTALL:-dist}" --ignore-platform-req=ext-mongodb
 
 # mktemp makes the file private (0600), but the test container may run as another user (a root host runs it
@@ -46,16 +74,25 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-compose build web tests
-compose up -d --wait web
+if ! "$offline"; then
+    if [ -n "${WEBAPP_CA_FILE:-}" ]; then
+        BUILDX_BAKE_ENTITLEMENTS_FS="${BUILDX_BAKE_ENTITLEMENTS_FS:-0}" compose build web tests
+    else
+        compose build web tests
+    fi
+fi
+if ! compose up -d --wait --no-build --pull never web; then
+    compose logs --no-color web >&2
+    exit 1
+fi
 set +e
-compose run --rm --no-deps tests "$@"
+compose run --rm --no-deps --pull never tests "$@"
 status=$?
 set -e
 
 # Every PHP message in the server log is a failure, even when all tests passed.
 compose logs --no-color web > "$log" 2>&1
-if ! compose run --rm -T --no-deps -v "$log:/server.log:ro" --entrypoint php tests tests/tools/check-server-log.php /server.log; then
+if ! compose run --rm -T --no-deps --pull never -v "$log:/server.log:ro" --entrypoint php tests tests/tools/check-server-log.php /server.log; then
     echo 'The server log check failed: fix the reported errors.' >&2
     status=1
 fi
