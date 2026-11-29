@@ -177,3 +177,20 @@ configuration and version checks.
 A fresh test-tool resolution found nikic/php-parser 5.10.0 beyond the old 5.9.0
 lock. Update that package alone on the PHP 8.0.30 platform and rebuild the test
 runner. All 67 app tests and the strict Apache log check pass.
+
+## Verify the PHP 8.0 application integration
+
+The ordinary online build/test command and the offline command both pass all
+67 app tests with the strict Apache log gate. All 55 application/test PHP files
+parse on PHP 8.0.30 with E_ALL. The normal development-server entry point also
+serves the home view, API query and CSS successfully; its test-only alias stays
+unpublished. The server preserves E_ALL, error logging and generic error pages.
+
+Fresh resolutions without locks or vendor trees reproduce both committed locks
+exactly, including package source references. The application audit reports only
+the four approved AWS/MongoDB advisories; the tools audit is clean. Authorize.Net
+2 and Guzzle 8 are outside flat's legacy SDK constraints. Patched YAML 5.4.57 is
+retained because the higher PHP-8.0-compatible 6.0 line has advisories; patched
+higher streams require newer PHP. PHP 8.0's official Apache image supplies the
+archived native runtime components. Use the current SPDX identifier
+GPL-3.0-or-later for the existing GPL license option.

@@ -84,7 +84,9 @@ The page is plain HTML and CSS with no JavaScript, so there is nothing else to i
 
 Requires PHP 8.0 or later. The lock selects flat v1.80.0 from the 1.80.* release
 line. Both development runtimes use pinned PHP 8.0.30 and Composer resolves for
-that version.
+that version. Test tools are Composer 2.11.3, PHPUnit 9.6.39, deep-copy 1.14.0
+and PHP-Parser 5.10.0. Apache and native libraries come from the pinned official
+PHP Apache image.
 
 The root manifest carries the four owner-approved AWS/MongoDB advisory exceptions
 for PHP 8.0. They affect installation blocking only; `composer audit --locked`
