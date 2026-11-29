@@ -145,3 +145,8 @@ All 67 app tests and the strict Apache log check pass after this isolated update
 
 Update on the PHP 8.0.30 platform: psr/log: 1.1.4 → 3.0.2.
 All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: symfony/deprecation-contracts v3.0.2
+
+Update on the PHP 8.0.30 platform: symfony/deprecation-contracts: v2.5.4 → v3.0.2.
+All 67 app tests and the strict Apache log check pass after this isolated update.
