@@ -150,3 +150,8 @@ All 67 app tests and the strict Apache log check pass after this isolated update
 
 Update on the PHP 8.0.30 platform: symfony/deprecation-contracts: v2.5.4 → v3.0.2.
 All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: mtdowling/jmespath.php 2.11.0
+
+Update on the PHP 8.0.30 platform: mtdowling/jmespath.php: 2.10.0 → 2.11.0.
+All 67 app tests and the strict Apache log check pass after this isolated update.
