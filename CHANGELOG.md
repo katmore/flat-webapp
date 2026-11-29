@@ -1,3 +1,47 @@
+# PHP 7.4 changes
+
+## Lock nikic/php-parser 5.9.0 in the test tools
+
+The test-tool lock (`tests/docker/composer.lock`) moves nikic/php-parser (a PHPUnit dependency) from 4.19.5 to 5.9.0, the newest release PHP 7.4.33 allows. Only that package changes. 67 tests and 203 assertions pass, and the server log has no PHP message. With this, the application lock and the test-tool lock are at the newest releases PHP 7.4 allows; the four advisories on aws/aws-sdk-php and mongodb/mongodb need PHP 8.1 (see flat's php-7.4 notes/DEPENDENCY-ALERTS.md).
+
+## Lock mongodb/mongodb 1.20.0
+
+The application lock moves mongodb/mongodb from 1.16.1 to 1.20.0, the newest release PHP 7.4.33 allows. It drops two packages it no longer needs (jean85/pretty-package-versions, symfony/polyfill-php73) and adds psr/log 1.1.4. 67 tests and 203 assertions pass, and the server log has no PHP message.
+
+## Lock phpstan/phpdoc-parser 2.4.2
+
+The application lock moves phpstan/phpdoc-parser (used by jms/serializer) from 1.33.0 to 2.4.2, the newest release PHP 7.4.33 allows. Only that package changes. 67 tests and 203 assertions pass, and the server log has no PHP message.
+
+## Lock jms/serializer 3.32.9
+
+The application lock moves jms/serializer from 3.29.1 to 3.32.9, the newest release PHP 7.4.33 allows. Only that package changes. 67 tests and 203 assertions pass, and the server log has no PHP message.
+
+## Lock doctrine/deprecations 1.2.0
+
+The application lock moves doctrine/deprecations from 1.1.6 to 1.2.0, the newest release PHP 7.4.33 allows. Only that package changes. 67 tests and 203 assertions pass, and the server log has no PHP message.
+
+## Lock flat v1.74.0
+
+The application lock moves from flat v1.73.2 to the published release v1.74.0 (2812136); the constraint is now
+1.74.* and the `php` requirement `>=7.4.0`, as flat's. Only flat changes in the lock (the content hash aside).
+`DependencyLockTest` expects a 1.74.x framework. 67 tests and 203 assertions pass with PHP 7.4.33, and the server
+log has no PHP message.
+
+## Tooling: the Composer image rebuild of 2026-11-27
+
+The `composer:2.11` pin moves to the rebuild of 2026-11-27 (`sha256:5b2137f1...`): still Composer 2.11.3, on updated
+base layers. It is used by `docker/compose.yml` (`docker/bin/serve`) and the test image build. The application code
+and locks are unchanged. 67 tests and 203 assertions pass.
+
+## PHP 7.4.33 test and development images
+
+The web image is `php:7.4-apache` and the test image `php:7.4-cli`, both pinned by digest to the final 7.4.33
+builds (`sha256:c9d7e608...` and `sha256:620a6b9f...`). The Composer platform pin is 7.4.33 in `composer.json` and
+`tests/docker/composer.json`; both locks are refreshed (content hash and platform only, no package moved).
+`README.md`, `AGENTS.md` and the script comments name PHP 7.4. The application code is unchanged. 67 tests and
+203 assertions pass, and the server log has no PHP message. The application still locks flat v1.73.2; it moves
+to the published 7.4 release once there is one.
+
 # PHP 7.3 changes
 
 ## Lock flat v1.73.2
