@@ -171,3 +171,9 @@ snapshot storage without a dependency on local prebuilt images.
 The rebuilt PHP 8.0.30 runner passes all 67 app tests and the strict Apache log
 check with the updated tools. Both image builds retain PHP's development E_ALL
 configuration and version checks.
+
+## Tooling: PHP-Parser 5.10.0
+
+A fresh test-tool resolution found nikic/php-parser 5.10.0 beyond the old 5.9.0
+lock. Update that package alone on the PHP 8.0.30 platform and rebuild the test
+runner. All 67 app tests and the strict Apache log check pass.
