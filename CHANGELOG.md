@@ -194,3 +194,19 @@ retained because the higher PHP-8.0-compatible 6.0 line has advisories; patched
 higher streams require newer PHP. PHP 8.0's official Apache image supplies the
 archived native runtime components. Use the current SPDX identifier
 GPL-3.0-or-later for the existing GPL license option.
+
+## Tooling: Apache 2.4.62 for the pinned PHP 8.0 base
+
+Upgrade the official image's Apache 2.4.56 to Debian 2.4.62-1~deb11u1, pinning
+apache2, apache2-bin, apache2-data and apache2-utils together. The old security
+index advertises 2.4.67-1~deb11u3, but all four artifacts return HTTP 404 from
+both official security mirrors. The main archive serves 2.4.62; newer packages
+listed in the security pool target Debian 12/13 rather than this Debian 11 base.
+Recheck that availability boundary in the next runtime/native-base update.
+
+APT uses HTTPS and signature verification and treats any index fetch failure
+as an error. An optional CA build secret reaches both web and test builds; it
+is not copied into the image. The server wrapper handles the same current
+Compose/Bake secret entitlement as the test wrapper. Apache configuration and
+PHP development settings are verified by the build. All 67 tests and the strict
+Apache log check pass after the update.

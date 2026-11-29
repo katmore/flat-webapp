@@ -38,7 +38,13 @@ if [ "$WEBAPP_UID" = 0 ]; then export WEBAPP_UID=1000 WEBAPP_GID=1000; fi
 files="-f docker/compose.yml"
 if [ -n "${WEBAPP_CA_FILE:-}" ]; then files="$files -f docker/compose.ca.yml"; fi
 if [ -n "$flat_dir" ]; then export WEBAPP_FLAT_DIR=$flat_dir; files="$files -f docker/compose.flat.yml"; fi
-compose() { docker compose $files "$@"; }
+compose() {
+    if [ -n "${WEBAPP_CA_FILE:-}" ]; then
+        BUILDX_BAKE_ENTITLEMENTS_FS="${BUILDX_BAKE_ENTITLEMENTS_FS:-0}" docker compose $files "$@"
+    else
+        docker compose $files "$@"
+    fi
+}
 
 if [ "$stop" = true ]; then compose down; exit 0; fi
 

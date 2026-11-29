@@ -1,9 +1,16 @@
 # Added when WEBAPP_CA_FILE is set: trust an extra CA bundle (for example behind a
-# corporate proxy) when Composer downloads packages.
+# corporate proxy) for Composer and the web image's signed APT downloads.
 services:
+  web:
+    build:
+      secrets:
+        - proxy_ca
   composer:
     environment:
       COMPOSER_CAFILE: /ca.crt
       GIT_SSL_CAINFO: /ca.crt
     volumes:
       - ${WEBAPP_CA_FILE:?}:/ca.crt:ro
+secrets:
+  proxy_ca:
+    file: ${WEBAPP_CA_FILE:?}
