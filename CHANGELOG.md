@@ -155,3 +155,8 @@ All 67 app tests and the strict Apache log check pass after this isolated update
 
 Update on the PHP 8.0.30 platform: mtdowling/jmespath.php: 2.10.0 → 2.11.0.
 All 67 app tests and the strict Apache log check pass after this isolated update.
+
+## Dependencies: phpstan/phpdoc-parser 2.5.1
+
+Update on the PHP 8.0.30 platform: phpstan/phpdoc-parser: 2.4.2 → 2.5.1.
+All 67 app tests and the strict Apache log check pass after this isolated update.
